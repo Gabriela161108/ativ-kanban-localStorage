@@ -1,0 +1,187 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f5f7;
+    padding: 20px;
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2d3436;
+}
+
+/* Input area */
+.input-area {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.input-area input {
+    padding: 10px;
+    width: 220px;
+    margin-right: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    transition: 0.2s;
+}
+
+.input-area input:focus {
+    border-color: #6c5ce7;
+    outline: none;
+}
+
+.input-area button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #6c5ce7;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.input-area button:hover {
+    background: #4834d4;
+}
+
+/* Kanban layout */
+.kanban {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.coluna {
+    background: #ebecf0;
+    padding: 15px;
+    border-radius: 12px;
+    width: 260px;
+    min-height: 350px;
+    transition: 0.3s;
+}
+
+.coluna:hover {
+    transform: translateY(-5px);
+}
+
+.coluna h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    padding: 8px;
+    border-radius: 8px;
+    color: white;
+}
+
+.coluna.fazer h2 {
+    background: #d63031;
+}
+
+.coluna.fazendo h2 {
+    background: #fd7e14;
+}
+
+.coluna.feito h2 {
+    background: #00b894;
+}
+
+/* Cards */
+.card {
+    background: white;
+    color: #333;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    animation: aparecer 0.25s ease;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Botões do card */
+
+.botoes button {
+    border: none;
+    border-radius: 5px;
+    padding: 3px 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Botões dentro do card */
+.botoes {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between; /* distribui os botões */
+  align-items: center;
+}
+
+/* Botões de mover (⬅️➡️) ficam juntos à esquerda */
+.botoes .mover {
+  display: flex;
+  gap: 5px; /* distância entre eles */
+}
+
+/* Botão deletar separado à direita */
+.botoes button.deletar {
+  margin-left: auto; /* empurra para a extrema direita */
+  background: #ff7675;
+  color: white;
+}
+
+.botoes button.deletar:hover {
+  background: #d63031;
+  opacity: 1;
+}
+
+.botoes button:hover {
+    opacity: 0.8;
+}
+
+.botoes button:last-child {
+    color: white;
+}
+
+.botoes button:last-child:hover {
+    background: #d63031;
+}
+
+/* Animação */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsividade */
+@media(max-width:900px) {
+    .kanban {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .coluna {
+        width: 90%;
+    }
+}

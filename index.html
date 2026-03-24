@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban LocalStorage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Kanban</h1>
+
+<div class="input-area">
+  <input type="text" id="inputNome1" placeholder="Nova tarefa">
+  <button onclick="salvarNome()">Adicionar</button>
+  <button onclick="limparNome()">Limpar todas as tarefas</button>
+</div>
+
+<div class="kanban">
+  
+  <div class="coluna fazer">
+    <h2>Fazer</h2>
+    <div class="cards" id="colunaFazer"></div>
+  </div>
+
+  <div class="coluna fazendo">
+    <h2>Fazendo</h2>
+    <div class="cards" id="colunaFazendo"></div>
+  </div>
+
+  <div class="coluna feito">
+    <h2>Feito</h2>
+    <div class="cards" id="colunaFeito"></div>
+  </div>
+
+</div>
+
+<p id="resultado"></p>
+
+<script src="script.js"></script>
+</body>
+</html>
